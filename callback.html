@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>NemasisMail Login</title></head>
+<body>
+  <p>Completing sign-in to NemasisMail...</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    if (code) {
+      window.location.href = "http://127.0.0" + window.location.search;
+    }
+  </script>
+</body>
+</html>
