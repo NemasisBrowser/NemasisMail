@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html>
-<head><title>NemasisMail Login</title></head>
+<head>
+  <title>Signing in to NemasisMail...</title>
+</head>
 <body>
-  <p>Completing sign-in to NemasisMail...</p>
+  <p id="status">Completing sign-in to NemasisMail, please wait...</p>
   <script>
     const params = new URLSearchParams(window.location.search);
-    const code = params.get("code");
-    if (code) {
-      window.location.href = "http://127.0.0" + window.location.search;
+    const state = params.get("state") || "";
+    
+    // Matches either "port=51533" or "51533:randomtoken"
+    const portMatch = state.match(/port=(\d+)/) || state.match(/^(\d+):/);
+    const port = portMatch ? portMatch[1] : "";
+
+    if (port && (params.has("code") || params.has("error"))) {
+      window.location.replace(`http://127.0.0.1:${port}/callback${window.location.search}`);
+    } else {
+      document.getElementById("status").textContent = "Missing port or authorization code. You can close this window.";
     }
   </script>
 </body>
